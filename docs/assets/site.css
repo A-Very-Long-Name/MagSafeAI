@@ -889,3 +889,78 @@ pre code {
     height: 13px;
   }
 }
+/* A static first pulse stays visible until the chosen GIF is ready. */
+.signal-poster {
+  position: absolute;
+  inset: 0;
+  background: #fafaf8 url("connector.svg") top center / 100% auto no-repeat;
+  --sample: #c14f04;
+  --core: #ffb921;
+  --glow: #ff9205;
+  --bars: repeating-linear-gradient(to right, var(--sample) 0 25%, transparent 25% 50%);
+}
+.signal-poster[data-signal="waiting"] {
+  --bars: repeating-linear-gradient(to right, var(--sample) 0 5%, transparent 5% 10%);
+}
+.signal-poster[data-signal="failed"] {
+  --bars: repeating-linear-gradient(
+    to right,
+    var(--sample) 0 4.866%,
+    transparent 4.866% 9.002%,
+    var(--sample) 9.002% 13.869%,
+    transparent 13.869% 33.3333%
+  );
+}
+.signal-poster:is([data-signal="idle"], [data-signal="completed"]) {
+  --sample: #1c8535;
+  --core: #96fa3e;
+  --glow: #7ff12d;
+  --bars: linear-gradient(var(--sample), var(--sample));
+}
+.signal-poster[data-signal="completed"] {
+  --bars: repeating-linear-gradient(
+    to right,
+    var(--sample) 0 16.5%,
+    transparent 20.5%,
+    var(--sample) 30% 33.3333%
+  );
+}
+.signal-poster::before {
+  position: absolute;
+  content: "";
+  left: 48.57143%;
+  top: 44.39306%;
+  transform: translate(-50%, -50%);
+  width: 2.286%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(var(--core) 30%, var(--glow) 73%);
+  box-shadow: 0 0 9px -1px var(--glow);
+}
+.signal-poster span {
+  position: absolute;
+  left: 3.3%;
+  top: 4%;
+  font: 500 0.755rem/1.45 var(--mono);
+  color: #525451;
+}
+.signal-poster i {
+  position: absolute;
+  left: 3.93%;
+  right: 3.93%;
+  bottom: 4.62%;
+  height: 1.26%;
+  background: var(--bars), linear-gradient(transparent 40%, #9b9b99 40% 60%, transparent 60%);
+  transform: translateY(50%);
+}
+.signal-poster i::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 340%;
+  width: 0.62%;
+  background: #272827;
+  box-shadow: 0 0 0 1px #fafafa;
+  transform: translate(-50%, -50%);
+}
