@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#fcfbf8" />
+    <title>MagSafeAI · See task status on your MagSafe 3 light</title>
+    <meta
+      name="description"
+      content="See when ChatGPT, Work or Codex needs your attention, even while you’re in another app. MagSafeAI uses the light on your MacBook’s MagSafe 3 connector."
+    />
+    <link rel="canonical" href="https://a-very-long-name.github.io/MagSafeAI/" />
+    <link rel="alternate" hreflang="en" href="https://a-very-long-name.github.io/MagSafeAI/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://a-very-long-name.github.io/MagSafeAI/zh/" />
+    <link rel="alternate" hreflang="x-default" href="https://a-very-long-name.github.io/MagSafeAI/" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link href="assets/site.css" rel="stylesheet" />
+    <script defer src="assets/demo.js"></script>
+    <noscript
+      ><style>
+        @media (prefers-reduced-motion: reduce) {
+          .visual {
+            background: center/cover url(assets/connector.svg);
+          }
+        }
+      </style></noscript
+    >
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+      <header>
+        <a href="#top" class="brand"
+          ><img src="assets/icon.svg" width="35" height="35" alt="" />MagSafeAI</a
+        >
+        <nav aria-label="Main navigation" class="links">
+          <a class="anchor" href="#signals">Light guide</a>
+          <a class="anchor" href="#install">Install</a><a class="anchor" href="#faq">FAQ</a>
+          <a class="language" href="zh/" lang="zh-CN" hreflang="zh-CN">中文</a>
+          <a href="https://github.com/A-Very-Long-Name/MagSafeAI" class="jump"
+            >GitHub
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 15 15 5M5 5h10v10" /></svg
+          ></a>
+        </nav>
+      </header>
+      <main id="main">
+        <section class="hero">
+          <div class="intro">
+            <p class="kicker">macOS utility &nbsp;·&nbsp; v2.6.5</p>
+            <h1>One light.<span>Five signals.</span></h1>
+            <p class="lede">
+              Your MagSafe 3 light tells you when ChatGPT, Work or Codex needs your attention, even
+              while you’re in another app.
+            </p>
+            <div class="ctas">
+              <a href="#install" class="primary"
+                >Install on macOS<svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M10 3v13m-6-6 6 6 6-6" /></svg></a
+              ><a class="jump" href="https://github.com/A-Very-Long-Name/MagSafeAI/blob/main/README.md"
+                >Read the docs<svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 15 15 5M5 5h10v10" /></svg
+              ></a>
+            </div>
+            <p class="fine meta">Runs locally · Requires MagSafe&nbsp;3</p>
+          </div>
+          <figure class="demo" id="demo" aria-label="Interactive signal simulator">
+            <div class="figtop">
+              <span>Simulator &nbsp;/&nbsp; MagSafe 3</span
+              ><button
+                hidden
+                class="toggle"
+                type="button"
+                data-stop="Show still"
+                data-play="Play GIF"
+              ></button>
+            </div>
+            <div class="visual">
+              <img
+                src="assets/running.gif"
+                alt="MagSafe 3 illustration. Slow amber blink. The connector controls the speed. The GIF shows an example."
+                width="560"
+                height="346"
+                fetchpriority="high"
+              /><canvas hidden role="img" width="560" height="346"></canvas>
+            </div>
+            <div class="options" role="group" aria-label="Select a signal">
+              <a
+                href="assets/running.gif"
+                data-title="Slow amber blink"
+                data-caption="The connector controls the speed. The GIF shows an example."
+                data-tone="amber"
+                data-alt="MagSafe 3 illustration. Slow amber blink. The connector controls the speed. The GIF shows an example."
+                class="chosen"
+                ><svg
+                  width="40"
+                  height="40"
+                  viewBox="0 0 44 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M1 12V3H12V12H23V3H34V12H43" /></svg
+                >Working</a
+              ><a
+                href="assets/waiting.gif"
+                data-title="Fast amber blink"
+                data-caption="200 ms on, 200 ms off. Repeats until all prompts clear."
+                data-tone="amber"
+                data-alt="MagSafe 3 illustration. Fast amber blink. 200 ms on, 200 ms off. Repeats until all prompts clear."
+                class=""
+                ><svg
+                  width="40"
+                  height="40"
+                  viewBox="0 0 44 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M1 12V3H6V12H11V3H16V12H21V3H26V12H31V3H36V12H43" /></svg
+                >Waiting</a
+              ><a
+                href="assets/completed.gif"
+                data-title="Breathing green"
+                data-caption="One soft dip every 1.25 s, until you view that conversation."
+                data-tone="green"
+                data-alt="MagSafe 3 illustration. Breathing green. One soft dip every 1.25 s, until you view that conversation."
+                class=""
+                ><svg
+                  width="40"
+                  height="40"
+                  viewBox="0 0 44 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M1 12C6 12 6 3 11.5 3S17 12 22 12S27 3 32.5 3S38 12 43 12" /></svg
+                >Ready</a
+              ><a
+                href="assets/failed.gif"
+                data-title="Double amber blink"
+                data-caption="200 ms on, 170 ms off, 200 ms on, then an 800 ms pause."
+                data-tone="amber"
+                data-alt="MagSafe 3 illustration. Double amber blink. 200 ms on, 170 ms off, 200 ms on, then an 800 ms pause."
+                class=""
+                ><svg
+                  width="40"
+                  height="40"
+                  viewBox="0 0 44 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M1 12V3H6V12H10V3H15V12H27V3H32V12H36V3H41V12H43" /></svg
+                >Failed</a
+              ><a
+                href="assets/idle.gif"
+                data-title="System light"
+                data-caption="Steady green is one example. macOS chooses the charging light."
+                data-tone="system"
+                data-alt="MagSafe 3 illustration. System light. Steady green is one example. macOS chooses the charging light."
+                class=""
+                ><svg
+                  width="40"
+                  height="40"
+                  viewBox="0 0 44 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M2 8H42" /></svg
+                >Idle</a
+              >
+            </div>
+            <figcaption class="signal-text">
+              <p class="caption" role="status" aria-atomic="true">
+                <b>Slow amber blink</b> The connector controls the speed. The GIF shows an example.
+              </p>
+              <a class="download" href="assets/running.gif"
+                >GIF
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 15 15 5M5 5h10v10" /></svg
+              ></a>
+            </figcaption>
+          </figure>
+        </section>
+        <section class="section split" id="signals">
+          <div>
+            <div class="section-num">01 &nbsp;/&nbsp; Light guide</div>
+            <h2>Which signal wins?</h2>
+            <p class="aside">
+              One light covers all conversations. The highest active signal in this list takes priority.
+              Select a state to preview its rhythm.
+            </p>
+            <p class="note">
+              The moving line tracks time. The illustrations approximate brightness and firmware timing.
+              A real connector may fade or blink differently.
+            </p>
+          </div>
+          <div>
+            <ol class="list">
+              <li>
+                <a class="preview" data-tone="amber" href="assets/waiting.gif">Waiting</a>
+                <div>
+                  <strong class="rhythm">Fast amber · 200 ms on, 200 ms off</strong>
+                  <p>
+                    A question, approval or input request is pending. Even a question that lets the task
+                    continue takes priority. Answering one of two cards keeps the light blinking.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <a class="preview" data-tone="amber" href="assets/failed.gif">Failed</a>
+                <div>
+                  <strong class="rhythm">Two amber pulses · 1.37 s cycle</strong>
+                  <p>
+                    The entire turn explicitly failed. A tool retry or a cancellation on its own does
+                    not trigger this signal. Focus the failed conversation to clear it.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <a class="preview" data-tone="amber" href="assets/running.gif">Working</a>
+                <div>
+                  <strong class="rhythm">Slow amber · hardware timed</strong>
+                  <p>
+                    A request is starting or a task is running. Switching to another conversation leaves
+                    it active.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <a class="preview" data-tone="green" href="assets/completed.gif">Ready</a>
+                <div>
+                  <strong class="rhythm">Green breathing · 1.25 s cycle</strong>
+                  <p>
+                    A task completed or a merged chat ended with a new result. Focus its conversation to
+                    clear it. A new result can still need review.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <a class="preview" data-tone="system" href="assets/idle.gif">Idle</a>
+                <div>
+                  <strong class="rhythm">Automatic · macOS takes over</strong>
+                  <p>
+                    When there’s nothing to show, MagSafeAI releases the light. The cable may show green
+                    or <a href="assets/orange.gif">amber</a>, depending on charging.
+                  </p>
+                </div>
+              </li>
+            </ol>
+            <details>
+              <summary>More light patterns</summary>
+              <div class="more">
+                <a href="assets/orange.gif"
+                  ><span class="swatch amber"></span>Steady amber<svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 15 15 5M5 5h10v10" /></svg></a
+                ><a href="assets/off.gif"
+                  ><span class="swatch system"></span>Light off<svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 15 15 5M5 5h10v10" /></svg></a
+                ><a href="assets/green-slow.gif"
+                  ><span class="swatch green"></span>Slow green blink<svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 15 15 5M5 5h10v10" /></svg></a
+                ><a href="assets/burst-envelope.gif"
+                  ><span class="swatch amber"></span>Amber burst interval<svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 15 15 5M5 5h10v10" /></svg
+                ></a>
+              </div>
+              <p>
+                The burst GIF shows the time allowed for a hardware pulse group. Firmware controls
+                individual pulses. The five standard signals above use the default settings.
+              </p>
+            </details>
+          </div>
+        </section>
+        <section class="section split" id="install">
+          <div>
+            <div class="section-num">02 &nbsp;/&nbsp; Installation</div>
+            <h2>Build on your Mac</h2>
+            <p class="aside">
+              Use an Apple silicon MacBook with MagSafe 3, Python 3.10 or newer, and Apple’s Command
+              Line Tools. Run as your usual login user.
+            </p>
+            <p class="note">
+              Experimental support for the unified ChatGPT desktop app and Codex. App updates can change
+              local events. The light uses a private hardware interface.
+            </p>
+          </div>
+          <div class="steps body">
+            <article>
+              <h3>1. Build and run the tests</h3>
+              <p>
+                The repository contains source and synthetic fixtures. These commands leave the physical
+                light alone.
+              </p>
+              <div class="shell">
+                <pre tabindex="0"><code>git clone https://github.com/A-Very-Long-Name/MagSafeAI.git
+cd MagSafeAI
+./build.sh
+python3 -B -m unittest discover -s tests</code></pre>
+                <button
+                  hidden
+                  type="button"
+                  class="copy"
+                  data-done="Copied"
+                  data-manual="Select & copy"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 7h10v10H7ZM13 4V3H3V13h1" /></svg
+                  ><span aria-live="polite">Copy</span>
+                </button>
+              </div>
+            </article>
+            <article>
+              <h3>2. Choose how to run it</h3>
+              <p>
+                To use the cable light, review the
+                <a href="https://github.com/A-Very-Long-Name/MagSafeAI/tree/main/native"
+                  >helper source</a
+                >, then run both commands. macOS asks for administrator approval to install the
+                dedicated helper. The user service starts at login.
+              </p>
+              <div class="shell">
+                <pre tabindex="0"><code>./magsafe-ai install
+./magsafe-ai doctor</code></pre>
+                <button
+                  hidden
+                  type="button"
+                  class="copy"
+                  data-done="Copied"
+                  data-manual="Select & copy"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 7h10v10H7ZM13 4V3H3V13h1" /></svg
+                  ><span aria-live="polite">Copy</span>
+                </button>
+              </div>
+              <details class="choice">
+                <summary>Prefer to observe tasks without controlling the light?</summary>
+                <div>
+                  <p>
+                    Use this in place of step 2. A fresh install skips the privileged helper and saves
+                    hardware=false.
+                  </p>
+                  <div class="shell">
+                    <pre tabindex="0"><code>./magsafe-ai install --observe-only</code></pre>
+                    <button
+                      hidden
+                      type="button"
+                      class="copy"
+                      data-done="Copied"
+                      data-manual="Select & copy"
+                    >
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M7 7h10v10H7ZM13 4V3H3V13h1" /></svg
+                      ><span aria-live="polite">Copy</span>
+                    </button>
+                  </div>
+                  <p>
+                    To enable the light later, set <code>hardware</code> to <code>true</code> in the
+                    active configuration shown by <code>./magsafe-ai config</code> and run the regular
+                    install again.
+                  </p>
+                </div>
+              </details>
+            </article>
+            <article>
+              <h3>3. Check the status</h3>
+              <p>
+                Connect MagSafe 3 and run <code>./magsafe-ai status</code>. Start a task and switch to
+                another conversation. The amber blink should continue while the original task runs. See
+                the
+                <a href="https://github.com/A-Very-Long-Name/MagSafeAI/blob/main/README.md"
+                  >full guide</a
+                >
+                for commands and limitations.
+              </p>
+            </article>
+          </div>
+        </section>
+        <section class="section split" id="faq">
+          <div>
+            <div class="section-num">03 &nbsp;/&nbsp; FAQ</div>
+            <h2>Good to know</h2>
+            <p class="aside">
+              <a class="jump" href="https://github.com/A-Very-Long-Name/MagSafeAI/blob/main/README.md"
+                >Configuration & diagnostics<svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 15 15 5M5 5h10v10" /></svg
+              ></a>
+            </p>
+          </div>
+          <div class="questions">
+            <details>
+              <summary>How do I detect question cards in merged chats?</summary>
+              <p>
+                Local events cover some requests. For cards that appear only in the app, run
+                <code>./magsafe-ai cards authorize</code>. In System Settings → Privacy &amp; Security →
+                Accessibility, enable <b>MagSafeAI Cards</b>. Then run
+                <code>./magsafe-ai cards on</code>. This optional reader checks control structure in the
+                ChatGPT desktop app. A card that has never appeared in an accessible window can be
+                missed.
+              </p>
+            </details>
+            <details>
+              <summary>What if I skip a question?</summary>
+              <p>
+                The app may close a card without sending an answer event. When a single known card
+                disappears in its focused conversation and the normal message box returns twice, the
+                alert can clear. Switching tabs alone never clears it. If ambiguous, inspect
+                <code>./magsafe-ai status</code>, then use <code>./magsafe-ai ack-card ID</code> for
+                that alert only. This never answers or approves anything.
+              </p>
+            </details>
+            <details>
+              <summary>Does green guarantee success?</summary>
+              <p>
+                Some merged chats provide an end event and a new history entry without an explicit
+                success flag. These appear as “结果待查看” (result to review). Set
+                <code>merged_result</code> to <code>strict</code> to limit green to explicit
+                completions.
+              </p>
+            </details>
+            <details>
+              <summary>What data and permissions does it use?</summary>
+              <p>
+                The local agent reads desktop event logs and task metadata. It keeps local state and
+                rotating diagnostics. It sends no chat data over the network. Accessibility is optional
+                and grants broad system access. The separate privileged helper accepts a fixed set of
+                LED commands from the installing account. It exposes no charging controls.
+              </p>
+            </details>
+            <details>
+              <summary>How do I pause, restore or uninstall?</summary>
+              <p>
+                Run <code>./magsafe-ai reset</code> to return the light to macOS and pause. Use
+                <code>./magsafe-ai enable</code> to resume. To remove the user service, local state,
+                configuration and helper, run <code>./magsafe-ai uninstall</code>. Revoke any
+                Accessibility grant in System Settings.
+              </p>
+            </details>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <span>MagSafeAI is an independent project with no affiliation to Apple or OpenAI.</span
+        ><a class="jump" href="#top"
+          >Back to top<svg
+            width="16"
+            height="16"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M10 17V4m-6 6 6-6 6 6" /></svg
+        ></a>
+      </footer>
+    </div>
+  </body>
+</html>

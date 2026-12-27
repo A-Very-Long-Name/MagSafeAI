@@ -1,0 +1,179 @@
+[
+  {
+    "at": 10,
+    "event": "prepare",
+    "session": "local"
+  },
+  {
+    "at": 12,
+    "event": "prompt",
+    "number": 1
+  },
+  {
+    "at": 13,
+    "event": "binding"
+  },
+  {
+    "at": 16,
+    "event": "revision",
+    "value": 1
+  },
+  {
+    "at": 17,
+    "event": "release",
+    "session": "local"
+  },
+  {
+    "at": 18,
+    "event": "refresh",
+    "session": "work",
+    "status": "idle",
+    "reason": "explicit_update"
+  },
+  {
+    "at": 19,
+    "event": "snapshot",
+    "session": "work",
+    "status": "idle",
+    "applied": true,
+    "reason": "explicit_update",
+    "size": 4,
+    "graph": 6
+  },
+  {
+    "at": 30,
+    "event": "prepare",
+    "session": "local"
+  },
+  {
+    "at": 32,
+    "event": "prompt",
+    "number": 2
+  },
+  {
+    "at": 36,
+    "event": "revision",
+    "value": 2
+  },
+  {
+    "at": 37,
+    "event": "release",
+    "session": "local"
+  },
+  {
+    "at": 38,
+    "event": "refresh",
+    "session": "work",
+    "status": "idle",
+    "reason": "explicit_update"
+  },
+  {
+    "at": 39,
+    "event": "snapshot",
+    "session": "work",
+    "status": "idle",
+    "applied": true,
+    "reason": "explicit_update",
+    "size": 8,
+    "graph": 12
+  },
+  {
+    "at": 50,
+    "event": "prepare",
+    "session": "local"
+  },
+  {
+    "at": 52,
+    "event": "prompt",
+    "number": 3
+  },
+  {
+    "at": 56,
+    "event": "revision",
+    "value": 3
+  },
+  {
+    "at": 57,
+    "event": "release",
+    "session": "local"
+  },
+  {
+    "at": 58,
+    "event": "refresh",
+    "session": "work",
+    "status": "idle",
+    "reason": "explicit_update"
+  },
+  {
+    "at": 59,
+    "event": "snapshot",
+    "session": "work",
+    "status": "idle",
+    "applied": true,
+    "reason": "explicit_update",
+    "size": 12,
+    "graph": 18
+  },
+  {
+    "at": 70,
+    "event": "prepare",
+    "session": "local"
+  },
+  {
+    "at": 72,
+    "event": "prompt",
+    "number": 4
+  },
+  {
+    "at": 74,
+    "event": "refresh",
+    "session": "work",
+    "status": "active-tpp-turn"
+  },
+  {
+    "at": 75,
+    "event": "snapshot",
+    "session": "work",
+    "status": "active-tpp-turn",
+    "applied": true,
+    "size": 15,
+    "graph": 23
+  },
+  {
+    "at": 76,
+    "event": "revision",
+    "value": 4
+  },
+  {
+    "at": 77,
+    "event": "release",
+    "session": "local"
+  },
+  {
+    "at": 78,
+    "event": "refresh",
+    "session": "work",
+    "status": "idle",
+    "reason": "explicit_update"
+  },
+  {
+    "at": 79,
+    "event": "snapshot",
+    "session": "work",
+    "status": "idle",
+    "applied": true,
+    "reason": "explicit_update",
+    "size": 16,
+    "graph": 24
+  },
+  {
+    "at": 90,
+    "event": "prepare",
+    "session": "local"
+  },
+  {
+    "at": 92,
+    "event": "prompt",
+    "number": 5
+  }
+]

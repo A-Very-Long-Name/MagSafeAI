@@ -1,0 +1,36 @@
+{
+  "enabled": true,
+  "autostart": true,
+  "hardware": true,
+  "sources": {"chatgpt": true, "work": true, "codex": true},
+  "card_accessibility": false,
+  "card_poll_seconds": 1.25,
+  "merged_result": "notify",
+  "view_policy": "focused",
+  "priority": ["waiting", "failed", "running", "completed"],
+  "modes": {
+    "idle": "auto",
+    "running": "orange_slow",
+    "waiting": "orange_fast_software",
+    "completed": "green_breathe",
+    "failed": "double"
+  },
+  "timing": {
+    "slow_on_ms": 1000,
+    "slow_off_ms": 1000,
+    "green_on_ms": 1120,
+    "green_off_ms": 130,
+    "native_gap_ms": 650,
+    "fast_on_ms": 200,
+    "fast_off_ms": 200,
+    "failure_burst_ms": 560,
+    "failure_count": 2,
+    "failure_on_ms": 200,
+    "failure_gap_ms": 170,
+    "failure_pause_ms": 800
+  },
+  "poll_seconds": 3.0,
+  "log_level": "INFO",
+  "log_bytes": 524288,
+  "log_files": 3
+}

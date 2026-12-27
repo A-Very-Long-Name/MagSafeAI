@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+ <key>CFBundleIdentifier</key><string>local.magsafeai.cards</string>
+ <key>CFBundleExecutable</key><string>MagSafeAI Cards</string>
+ <key>CFBundleName</key><string>MagSafeAI Cards</string>
+ <key>CFBundleDisplayName</key><string>MagSafeAI Cards</string>
+ <key>CFBundlePackageType</key><string>APPL</string>
+ <key>CFBundleShortVersionString</key><string>1.1</string>
+ <key>CFBundleVersion</key><string>2</string>
+ <key>LSUIElement</key><true/>
+ <key>LSMultipleInstancesProhibited</key><false/>
+ <key>NSAccessibilityUsageDescription</key><string>仅在本机识别 ChatGPT 提问卡的控件及会话标识，以控制 MagSafe 提醒。不会点击、截图或读取聊天正文。</string>
+</dict></plist>

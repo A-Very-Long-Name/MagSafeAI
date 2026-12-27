@@ -1,0 +1,44 @@
+[
+  {
+    "origin": "Codex Desktop",
+    "kind": "user",
+    "status": "completed",
+    "n": 8
+  },
+  {
+    "origin": "Codex Desktop",
+    "kind": "user",
+    "status": "failed",
+    "n": 3
+  },
+  {
+    "origin": "Codex Desktop",
+    "kind": "user",
+    "status": "interrupted",
+    "n": 3
+  },
+  {
+    "origin": "Codex Desktop",
+    "kind": "agent_created_thread",
+    "status": "completed",
+    "n": 4
+  },
+  {
+    "origin": "codex_work_desktop",
+    "kind": "user",
+    "status": "completed",
+    "n": 6
+  },
+  {
+    "origin": "codex_work_desktop",
+    "kind": "chatgpt_handoff",
+    "status": "completed",
+    "n": 4
+  },
+  {
+    "origin": "codex_work_desktop",
+    "kind": "chatgpt_handoff",
+    "status": "interrupted",
+    "n": 1
+  }
+]

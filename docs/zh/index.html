@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#fcfbf8" />
+    <title>MagSafeAI · 用 MagSafe 3 指示灯看任务进度</title>
+    <meta
+      name="description"
+      content="用 MacBook 的 MagSafe 3 指示灯查看 ChatGPT、Work 和 Codex 的任务状态。切到其他应用，也能看到哪里需要你回应。"
+    />
+    <link rel="canonical" href="https://a-very-long-name.github.io/MagSafeAI/zh/" />
+    <link rel="alternate" hreflang="en" href="https://a-very-long-name.github.io/MagSafeAI/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://a-very-long-name.github.io/MagSafeAI/zh/" />
+    <link rel="alternate" hreflang="x-default" href="https://a-very-long-name.github.io/MagSafeAI/" />
+    <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+    <link href="../assets/site.css" rel="stylesheet" />
+    <script defer src="../assets/demo.js"></script>
+    <noscript
+      ><style>
+        @media (prefers-reduced-motion: reduce) {
+          .visual {
+            background: center/cover url(../assets/connector.svg);
+          }
+        }
+      </style></noscript
+    >
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">跳到正文</a>
+    <div class="wrap">
+      <header>
+        <a href="#top" class="brand"
+          ><img src="../assets/icon.svg" width="35" height="35" alt="" />MagSafeAI</a
+        >
+        <nav aria-label="主导航" class="links">
+          <a class="anchor" href="#signals">灯效指南</a>
+          <a class="anchor" href="#install">安装</a><a class="anchor" href="#faq">常见问题</a>
+          <a class="language" href="../" lang="en" hreflang="en">English</a>
+          <a href="https://github.com/A-Very-Long-Name/MagSafeAI" class="jump"
+            >GitHub
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 15 15 5M5 5h10v10" /></svg
+          ></a>
+        </nav>
+      </header>
+      <main id="main">
+        <section class="hero">
+          <div class="intro">
+            <p class="kicker">macOS 工具 &nbsp;·&nbsp; v2.6.5</p>
+            <h1>一盏灯，<span>五种状态。</span></h1>
+            <p class="lede">
+              用 MagSafe 3 充电头查看 ChatGPT、Work 和 Codex
+              的任务状态。切到其他应用，也知道何时该回来。
+            </p>
+            <div class="ctas">
+              <a href="#install" class="primary"
+                >在 macOS 上安装<svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M10 3v13m-6-6 6 6 6-6" /></svg></a
+              ><a
+                class="jump"
+                href="https://github.com/A-Very-Long-Name/MagSafeAI/blob/main/README.zh-CN.md"
+                >阅读文档<svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 15 15 5M5 5h10v10" /></svg
+              ></a>
+            </div>
+            <p class="fine meta">在本机运行 · 需要 MagSafe 3 充电线</p>
+          </div>
+          <figure class="demo" id="demo" aria-label="交互式灯效模拟">
+            <div class="figtop">
+              <span>灯效模拟 &nbsp;/&nbsp; MagSafe 3</span
+              ><button
+                hidden
+                class="toggle"
+                type="button"
+                data-stop="显示静帧"
+                data-play="播放动图"
+              ></button>
+            </div>
+            <div class="visual">
+              <img
+                src="../assets/running.gif"
+                alt="MagSafe 3 灯效示意。橙色慢闪。由接头固件控制速度，动画为示意。"
+                width="560"
+                height="346"
+                fetchpriority="high"
+              /><canvas hidden role="img" width="560" height="346"></canvas>
+            </div>
+            <div class="options" role="group" aria-label="切换灯效">
+              <a
+                href="../assets/running.gif"
+                data-title="橙色慢闪"
+                data-caption="由接头固件控制速度，动画为示意。"
+                data-tone="amber"
+                data-alt="MagSafe 3 灯效示意。橙色慢闪。由接头固件控制速度，动画为示意。"
+                class="chosen"
+                ><svg
+                  width="40"
+                  height="40"
+                  viewBox="0 0 44 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M1 12V3H12V12H23V3H34V12H43" /></svg
+                >执行中</a
+              ><a
+                href="../assets/waiting.gif"
+                data-title="橙色快闪"
+                data-caption="亮 200 毫秒，灭 200 毫秒，持续到所有提示解除。"
+                data-tone="amber"
+                data-alt="MagSafe 3 灯效示意。橙色快闪。亮 200 毫秒，灭 200 毫秒，持续到所有提示解除。"
+                class=""
+                ><svg
+                  width="40"
+                  height="40"
+                  viewBox="0 0 44 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M1 12V3H6V12H11V3H16V12H21V3H26V12H31V3H36V12H43" /></svg
+                >待回应</a
+              ><a
+                href="../assets/completed.gif"
+                data-title="绿色呼吸"
+                data-caption="每 1.25 秒呼吸一次，持续到你查看对应会话。"
+                data-tone="green"
+                data-alt="MagSafe 3 灯效示意。绿色呼吸。每 1.25 秒呼吸一次，持续到你查看对应会话。"
+                class=""
+                ><svg
+                  width="40"
+                  height="40"
+                  viewBox="0 0 44 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M1 12C6 12 6 3 11.5 3S17 12 22 12S27 3 32.5 3S38 12 43 12" /></svg
+                >有结果</a
+              ><a
+                href="../assets/failed.gif"
+                data-title="橙色双闪"
+                data-caption="亮 200，灭 170，再亮 200，停 800 毫秒。"
+                data-tone="amber"
+                data-alt="MagSafe 3 灯效示意。橙色双闪。亮 200，灭 170，再亮 200，停 800 毫秒。"
+                class=""
+                ><svg
+                  width="40"
+                  height="40"
+                  viewBox="0 0 44 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M1 12V3H6V12H10V3H15V12H27V3H32V12H36V3H41V12H43" /></svg
+                >失败</a
+              ><a
+                href="../assets/idle.gif"
+                data-title="系统接管"
+                data-caption="图中以常绿为例，实际充电灯色由系统决定。"
+                data-tone="system"
+                data-alt="MagSafe 3 灯效示意。系统接管。图中以常绿为例，实际充电灯色由系统决定。"
+                class=""
+                ><svg
+                  width="40"
+                  height="40"
+                  viewBox="0 0 44 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M2 8H42" /></svg
+                >空闲</a
+              >
+            </div>
+            <figcaption class="signal-text">
+              <p class="caption" role="status" aria-atomic="true">
+                <b>橙色慢闪</b> 由接头固件控制速度，动画为示意。
+              </p>
+              <a class="download" href="../assets/running.gif"
+                >GIF
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 15 15 5M5 5h10v10" /></svg
+              ></a>
+            </figcaption>
+          </figure>
+        </section>
+        <section class="section split" id="signals">
+          <div>
+            <div class="section-num">01 &nbsp;/&nbsp; 灯效指南</div>
+            <h2>先显示哪一种？</h2>
+            <p class="aside">多个会话共用一盏灯，按下列顺序优先提示。点击状态名称查看灯效。</p>
+            <p class="note">
+              下方色条表示亮灯时段，竖线表示当前进度。亮度和原生节奏为模拟，实物可能略有差异。
+            </p>
+          </div>
+          <div>
+            <ol class="list">
+              <li>
+                <a class="preview" data-tone="amber" href="../assets/waiting.gif">待回应</a>
+                <div>
+                  <strong class="rhythm">橙色快闪 · 亮灭各 200 毫秒</strong>
+                  <p>
+                    发现提问卡、审批或必填输入后立即优先提示，即使任务还能继续执行。两张卡只处理一张时，仍保持快闪。
+                  </p>
+                </div>
+              </li>
+              <li>
+                <a class="preview" data-tone="amber" href="../assets/failed.gif">失败</a>
+                <div>
+                  <strong class="rhythm">橙色双闪 · 每组 1.37 秒</strong>
+                  <p>整轮任务明确失败。单次工具报错、重试或取消不会触发双闪。聚焦失败的会话后解除。</p>
+                </div>
+              </li>
+              <li>
+                <a class="preview" data-tone="amber" href="../assets/running.gif">执行中</a>
+                <div>
+                  <strong class="rhythm">橙色慢闪 · 接头控制节拍</strong>
+                  <p>正在发送请求、生成回答或执行工具。切换到另一个会话，原任务仍会继续计入。</p>
+                </div>
+              </li>
+              <li>
+                <a class="preview" data-tone="green" href="../assets/completed.gif">有结果</a>
+                <div>
+                  <strong class="rhythm">绿色持续呼吸 · 每轮 1.25 秒</strong>
+                  <p>
+                    任务已完成，或合并聊天有明确结束信号和新结果。回到对应会话并聚焦窗口后解除。新结果仍有可能需要检查。
+                  </p>
+                </div>
+              </li>
+              <li>
+                <a class="preview" data-tone="system" href="../assets/idle.gif">空闲</a>
+                <div>
+                  <strong class="rhythm">系统控制 · 恢复充电指示</strong>
+                  <p>
+                    没有需要显示的任务时，指示灯交还给系统。充电状态不同，可能常亮绿色或<a
+                      href="../assets/orange.gif"
+                      >橙色</a
+                    >。
+                  </p>
+                </div>
+              </li>
+            </ol>
+            <details>
+              <summary>更多可选灯效</summary>
+              <div class="more">
+                <a href="../assets/orange.gif"
+                  ><span class="swatch amber"></span>橙色常亮<svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 15 15 5M5 5h10v10" /></svg></a
+                ><a href="../assets/off.gif"
+                  ><span class="swatch system"></span>熄灭<svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 15 15 5M5 5h10v10" /></svg></a
+                ><a href="../assets/green-slow.gif"
+                  ><span class="swatch green"></span>绿色慢闪<svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 15 15 5M5 5h10v10" /></svg></a
+                ><a href="../assets/burst-envelope.gif"
+                  ><span class="swatch amber"></span>橙色分组区间<svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 15 15 5M5 5h10v10" /></svg
+                ></a>
+              </div>
+              <p>
+                分组动图只表示允许原生闪烁的时间区间，区间内由固件控制。上方五种任务状态采用默认配置。
+              </p>
+            </details>
+          </div>
+        </section>
+        <section class="section split" id="install">
+          <div>
+            <div class="section-num">02 &nbsp;/&nbsp; 安装</div>
+            <h2>在本机编译</h2>
+            <p class="aside">
+              需要配备 MagSafe 3 的 Apple 芯片 MacBook、Python 3.10 或更新版和 Apple
+              命令行工具。请使用日常登录账户执行。
+            </p>
+            <p class="note">
+              实验性支持合并版 ChatGPT 桌面应用和
+              Codex。应用更新可能改变本地事件。灯控依赖非公开硬件接口。
+            </p>
+          </div>
+          <div class="steps body">
+            <article>
+              <h3>1. 构建并运行测试</h3>
+              <p>仓库提供源码和合成测试数据。这一步不会接管实体灯。</p>
+              <div class="shell">
+                <pre tabindex="0"><code>git clone https://github.com/A-Very-Long-Name/MagSafeAI.git
+cd MagSafeAI
+./build.sh
+python3 -B -m unittest discover -s tests</code></pre>
+                <button hidden type="button" class="copy" data-done="已复制" data-manual="请手动复制">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 7h10v10H7ZM13 4V3H3V13h1" /></svg
+                  ><span aria-live="polite">复制</span>
+                </button>
+              </div>
+            </article>
+            <article>
+              <h3>2. 选择运行方式</h3>
+              <p>
+                如需控制实体灯，请先查看<a
+                  href="https://github.com/A-Very-Long-Name/MagSafeAI/tree/main/native"
+                  >助手源码</a
+                >，再运行两条命令。macOS 会要求管理员确认安装专用助手，用户服务会随登录启动。
+              </p>
+              <div class="shell">
+                <pre tabindex="0"><code>./magsafe-ai install
+./magsafe-ai doctor</code></pre>
+                <button hidden type="button" class="copy" data-done="已复制" data-manual="请手动复制">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 7h10v10H7ZM13 4V3H3V13h1" /></svg
+                  ><span aria-live="polite">复制</span>
+                </button>
+              </div>
+              <details class="choice">
+                <summary>只想先观察任务，不控制实体灯？</summary>
+                <div>
+                  <p>用下面这条命令替代第二步。全新安装时会跳过特权助手，并保存 hardware=false。</p>
+                  <div class="shell">
+                    <pre tabindex="0"><code>./magsafe-ai install --observe-only</code></pre>
+                    <button
+                      hidden
+                      type="button"
+                      class="copy"
+                      data-done="已复制"
+                      data-manual="请手动复制"
+                    >
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M7 7h10v10H7ZM13 4V3H3V13h1" /></svg
+                      ><span aria-live="polite">复制</span>
+                    </button>
+                  </div>
+                  <p>
+                    之后要控制实灯，请用 <code>./magsafe-ai config</code> 查看生效配置路径，把
+                    <code>hardware</code> 改为 <code>true</code>，再执行常规安装。
+                  </p>
+                </div>
+              </details>
+            </article>
+            <article>
+              <h3>3. 核对状态</h3>
+              <p>
+                接好 MagSafe 3，执行
+                <code>./magsafe-ai status</code
+                >。发起一个任务，再切换到其他会话。原任务执行期间，橙灯应当继续慢闪。更多命令与限制见<a
+                  href="https://github.com/A-Very-Long-Name/MagSafeAI/blob/main/README.zh-CN.md"
+                  >完整文档</a
+                >。
+              </p>
+            </article>
+          </div>
+        </section>
+        <section class="section split" id="faq">
+          <div>
+            <div class="section-num">03 &nbsp;/&nbsp; FAQ</div>
+            <h2>常见问题</h2>
+            <p class="aside">
+              <a
+                class="jump"
+                href="https://github.com/A-Very-Long-Name/MagSafeAI/blob/main/README.zh-CN.md"
+                >配置与诊断<svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 15 15 5M5 5h10v10" /></svg
+              ></a>
+            </p>
+          </div>
+          <div class="questions">
+            <details>
+              <summary>怎样识别合并聊天里的提问卡？</summary>
+              <p>
+                部分请求有本地事件。对只在界面里出现的卡片，先执行
+                <code>./magsafe-ai cards authorize</code>，到「系统设置 → 隐私与安全性 →
+                辅助功能」中开启 <b>MagSafeAI Cards</b>，再执行
+                <code>./magsafe-ai cards on</code>。这项可选功能只检查 ChatGPT
+                桌面应用的控件结构。一直没有出现在可访问窗口的卡片可能漏报。
+              </p>
+            </details>
+            <details>
+              <summary>点了跳过，为什么还可能在快闪？</summary>
+              <p>
+                应用有时只收起卡片，不写入回答事件。已识别的单张卡在对应会话前台消失，且连续两次看到普通输入框后，可以解除提示。仅切换标签页不会解除。归属不清时，用
+                <code>./magsafe-ai status</code> 查短编号，再用
+                <code>./magsafe-ai ack-card ID</code> 仅消除对应灯光提示，不会代答或审批。
+              </p>
+            </details>
+            <details>
+              <summary>绿灯一定表示成功吗？</summary>
+              <p>
+                部分合并聊天只提供明确结束和新增历史记录，缺少成功标记。这时诊断显示“结果待查看”。把
+                <code>merged_result</code> 改为 <code>strict</code>，就只为明确完成的任务亮绿灯。
+              </p>
+            </details>
+            <details>
+              <summary>需要什么权限，数据保存在哪里？</summary>
+              <p>
+                用户服务读取桌面事件日志和任务元数据，状态与轮转诊断保留在本机，不通过网络上传对话。辅助功能是范围较大的系统权限，默认关闭。独立的特权助手只接受安装账户发来的有限几种灯控命令，不提供充电控制。
+              </p>
+            </details>
+            <details>
+              <summary>怎么暂停、恢复或卸载？</summary>
+              <p>
+                运行 <code>./magsafe-ai reset</code> 暂停并交还系统，用
+                <code>./magsafe-ai enable</code> 恢复。<code>./magsafe-ai uninstall</code>
+                移除用户服务、本地状态、配置及助手。如已授权，可在系统设置里撤回辅助功能权限。
+              </p>
+            </details>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <span>MagSafeAI 是独立项目，与 Apple 和 OpenAI 无隶属关系。</span
+        ><a class="jump" href="#top"
+          >返回顶部<svg
+            width="16"
+            height="16"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M10 17V4m-6 6 6-6 6 6" /></svg
+        ></a>
+      </footer>
+    </div>
+  </body>
+</html>
