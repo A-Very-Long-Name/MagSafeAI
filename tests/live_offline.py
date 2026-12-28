@@ -31,6 +31,7 @@ from magai.model import tag
 
 HERE = Path(__file__).resolve()
 PROJECT = HERE.parents[1]
+PLAIN_SESSION = "eeeeeeee-eeee-4eee-aeee-eeeeeeeeeeee"
 
 
 def stamp():
@@ -223,6 +224,56 @@ class Lab:
                     p.kill()
                     p.wait()
 
+    def prompt_without_stream(self):
+        """An ordinary submission can update history without a lifecycle log."""
+        sid = PLAIN_SESSION
+        self.db.value(
+            "chatgpt-conversation-resume-tokens-v1",
+            {
+                json.dumps(["test", sid]): {
+                    "promptMessageId": V,
+                    "turnTraceId": U,
+                    "token": "NEVER_RETAIN",
+                }
+            },
+        )
+        self.wait("plain submission", "orange_slow", 0)
+        self.db.d.execute(
+            "insert or replace into local_thread_catalog values(?,NULL,NULL,?,'chatgpt',0)",
+            (sid, time.time()),
+        )
+        self.wait(
+            "catalog alone yields the lamp without claiming completion",
+            "auto",
+            0,
+            lambda x: (
+                x["counts"]["running"] == 0
+                and any(
+                    t["session"] == tag(sid)
+                    and t["status"] == "unknown"
+                    and t["evidence"] == "prompt-catalog-only"
+                    for t in x["tasks"]
+                )
+            ),
+            timeout=21,
+        )
+        assert self.read()[-2:] == [6, 0]
+        self.worker.terminate()
+        self.worker.wait(5)
+        self.launch()
+        self.wait("restart keeps stale submission silent", "auto", 0)
+        self.event(
+            "stamp info [electron-message-handler] chatgpt_conversation_async_status_updated "
+            f"conversationId={sid} asyncStatus=streaming"
+        )
+        self.wait("real progress resumes", "orange_slow", 0)
+        self.event(
+            "stamp info [electron-message-handler] chatgpt_conversation_refetch_completed "
+            f"conversationId={sid} statusAfter=cancelled"
+        )
+        self.wait("explicit cancellation restores system control", "auto", 0)
+        assert self.read()[-2:] == [6, 0]
+
     def execute(self):
         self.guard = subprocess.Popen([self.d / "sim"], cwd=self.d)
         rows = fixture("final.json")
@@ -230,6 +281,10 @@ class Lab:
         self.db.h.execute("alter table thread_items add column item_json")
         self.event(fixture("pagination.json")[5])
         self.db.revision(100)
+        self.db.d.execute(
+            "insert into local_thread_catalog values(?,NULL,NULL,?,'chatgpt',0)",
+            (PLAIN_SESSION, time.time() - 180),
+        )
         self.launch()
         self.wait("baseline", "auto", 0, lambda x: all(x["available"].values()))
         assert not self.read()
@@ -475,6 +530,7 @@ class Lab:
         self.wait("explicit activity restored", "orange_slow", 0)
         self.db.end(A, U, "interrupted")
         self.wait("interrupt releases", "auto", 0, lambda x: x["counts"]["running"] == 0)
+        self.prompt_without_stream()
         self.stop()
         assert self.read()[-1] == 0 and not (self.d / "sim.sock").exists()
         assert "NEVER_RETAIN" not in cfg.STATE.read_text() + cfg.LOGFILE.read_text()

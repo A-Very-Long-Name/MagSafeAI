@@ -99,11 +99,17 @@ def read_global(db):
 
 def read_catalog(db):
     catalog = {}
-    for sid, origin, stamp in db.execute("""SELECT thread_id,conversation_origin,
-                source_updated_at FROM local_thread_catalog
+    # A numeric status alone proves neither execution nor completion.
+    # Its presence only rules out a quick downgrade based on catalog changes.
+    fields = {col[1] for col in db.execute("PRAGMA table_info(local_thread_catalog)")}
+    hint = "chatgpt_async_status IS NOT NULL" if "chatgpt_async_status" in fields else "0"
+    for sid, origin, stamp, async_hint in db.execute(f"""SELECT thread_id,conversation_origin,
+                source_updated_at, {hint} FROM local_thread_catalog
                 WHERE source_kind='chatgpt' AND missing_candidate=0"""):
         if uid(sid):
             catalog[uid(sid)] = {"work": origin == "tpp", "revision": stamp}
+            if async_hint:
+                catalog[uid(sid)]["async_hint"] = True
     active = {
         uid(sid): stamp / 1000
         for sid, stamp in db.execute("SELECT thread_id,observed_at_ms FROM active_chat_turns")
@@ -465,6 +471,7 @@ class Sources:
 
     def configure(self, cfg):
         self.view_policy = cfg["view_policy"]
+        self.merged.prompt_only_seconds = cfg["prompt_only_seconds"]
         allowed = {k for k, v in cfg["sources"].items() if v}
         if allowed == self.enabled:
             return
@@ -585,6 +592,7 @@ class Sources:
         catalog = None
         if catrow:
             catalog, self.active = catrow
+            self.merged.active = self.active
         old_head = self.hist.head
         if self.enabled & {"work", "codex"}:
             self.check(

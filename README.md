@@ -4,7 +4,7 @@
 
 **Glance at your charging cable to see when a task needs you.** MagSafeAI turns the light on a MacBook’s MagSafe 3 connector into a local indicator for ChatGPT, Work and Codex. Start a task, switch conversations or move to another app. The indicator follows the original task while the desktop app keeps reporting it.
 
-Version **2.6.5** · Experimental macOS utility · Build from source · Chinese command-line messages
+Version **2.6.6** · Experimental macOS utility · Build from source · Chinese command-line messages
 
 ## Reading the light
 
@@ -89,6 +89,7 @@ Run these from the checkout, or open [管理指示灯.command](管理指示灯.c
 ## Behavior and limitations
 
 - **Merged chats.** ChatGPT and Work can share a conversation route. A matching end signal and a new history entry can establish a result without an explicit success flag. The default `merged_result` setting, `notify`, shows green and labels it “结果待查看” (result to review). Select `strict` for explicit completions only. Unconfirmed states never count as success.
+- **Slow amber after a reply.** Some plain chats retain a submission ID after a reply. If this is the only evidence, the light yields after `prompt_only_seconds` (default 120, configurable from 15 to 3600). It may yield as early as 15 seconds after submission if an existing conversation has a newer revision and no asynchronous status. The turn stays unconfirmed. A long reply with no progress events can therefore go dark early. A matching progress event restores the indication. Confirmed execution, pending cards and unread results have no such time limit.
 - **Focus.** The default `view_policy` is `focused`. Return to the correct conversation in the active window. Ambiguous window ownership can leave an alert pending. The newest visible conversation never substitutes for a different running task.
 - **Availability.** App updates may change local database layouts, event names and card controls. Tracking may be incomplete during sleep, after a full app exit or when a cloud task has no local events. Multiple windows, reboot recovery and different hardware need separate verification.
 - **Configuration.** Edit `~/Library/Application Support/MagSafeAI/v2/config.json`. The repository’s [config.json](config.json) is the default template. Use `reset` if behavior is unexpected. An existing helper with an unrecognized version is preserved. Use the matching checkout for removal before replacing it.

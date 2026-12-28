@@ -475,6 +475,7 @@ class Agent:
             settings_error=self.settings_error,
             sources=self.cfg["sources"],
             merged_result=self.cfg["merged_result"],
+            prompt_only_seconds=self.cfg["prompt_only_seconds"],
             priority=self.cfg["priority"],
             view_policy=self.cfg["view_policy"],
             observer_pid=self.observer.pid if self.observer else None,

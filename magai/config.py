@@ -8,7 +8,7 @@ from pathlib import Path
 from .lamp import MODES, STATES
 
 HOME = Path.home()
-BUILD = "2.6.5"
+BUILD = "2.6.6"
 ROOT = Path(__file__).resolve().parents[1]
 BASE = HOME / "Library/Application Support/MagSafeAI"
 DATA = BASE / "v2"
@@ -34,6 +34,11 @@ def validate(data):
     require(type(data) is dict, "config")
     data.setdefault("card_accessibility", False)
     data.setdefault("card_poll_seconds", DEFAULT["card_poll_seconds"])
+    data.setdefault("prompt_only_seconds", DEFAULT["prompt_only_seconds"])
+    require(
+        type(data["prompt_only_seconds"]) is int and 15 <= data["prompt_only_seconds"] <= 3600,
+        "prompt_only_seconds",
+    )
     require(type(data["card_accessibility"]) is bool, "card_accessibility")
     require(
         type(data["card_poll_seconds"]) in (int, float) and 0.8 <= data["card_poll_seconds"] <= 12,

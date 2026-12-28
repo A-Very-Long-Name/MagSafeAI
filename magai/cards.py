@@ -257,11 +257,24 @@ class CardReader:
         meta = sources.routes.snapshot
         can_scan = ready and meta.get("pid") and not meta.get("locked") and not meta.get("sleep")
         available = sources.available(time.time())
+        # A late panel may be the first real activity after a plain chat
+        # catalog update. Never scan indefinitely for an uncertain prompt.
+        wall = time.time()
+        visible = {book.canonical(s) for s in sources.routes.routes.values()}
+        visible.add(book.canonical(uid(meta.get("exact"))))
         watch = [
             t
             for t in book.tasks.values()
             if (t.via == "merged" or (t.via == "local" and t.card_count))
-            and t.state in LIVE
+            and (
+                t.state in LIVE
+                or (
+                    t.unconfirmed_prompt
+                    and t.session in visible
+                    and 0 <= wall - t.began < settings["prompt_only_seconds"]
+                    and sources.merged.current_prompt(t)
+                )
+            )
             and settings["sources"].get(t.source)
             and available.get(t.via)
         ]
@@ -400,7 +413,12 @@ class CardReader:
         confirmed = {}
         local_panels = {}
         for sid, signals in answers.items():
-            candidates = [t for t in book.current(sid) if t.state in LIVE]
+            candidates = [
+                t
+                for t in book.current(sid)
+                if t.state in LIVE
+                or ("card" in signals and t.unconfirmed_prompt and sources.merged.current_prompt(t))
+            ]
             if len(candidates) != 1:
                 continue
             t = candidates[0]
@@ -448,6 +466,8 @@ class CardReader:
             key = marker(t)
             if "card" in signals:
                 if not t.card_count:
+                    if t.unconfirmed_prompt:
+                        book.move(t, "running", self.last_request, "prompt-card")
                     book.set_cards(t, {key: 1})
             elif "submitted" in signals:
                 clear(book, t)

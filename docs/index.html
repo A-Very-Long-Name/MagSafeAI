@@ -58,7 +58,7 @@
       <main id="main">
         <section class="hero">
           <div class="intro">
-            <p class="kicker">macOS utility &nbsp;·&nbsp; v2.6.5</p>
+            <p class="kicker">macOS utility &nbsp;·&nbsp; v2.6.6</p>
             <h1>One light.<span>Five signals.</span></h1>
             <p class="lede">
               Your MagSafe 3 light tells you when ChatGPT, Work or Codex needs your attention, even
@@ -527,6 +527,15 @@ python3 -B -m unittest discover -s tests</code></pre>
             </p>
           </div>
           <div class="questions">
+            <details>
+              <summary>Why is amber still blinking after a reply?</summary>
+              <p>
+                Run <code>./magsafe-ai status</code> to check for another task. A plain chat may leave
+                only a submission ID. Its light yields after 120 seconds by default, or as early as
+                15 seconds if the same chat updates without an activity signal. The outcome stays
+                unconfirmed. A long reply with no progress events may lose its light early.
+              </p>
+            </details>
             <details>
               <summary>How do I detect question cards in merged chats?</summary>
               <p>

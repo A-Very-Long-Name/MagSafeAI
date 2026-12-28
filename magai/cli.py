@@ -139,6 +139,8 @@ def show_status(d, as_json=False, recent=False):
         label = NAMES.get(t["status"], t["status"])
         if t["status"] == "result" and t["seen"]:
             label = "结果已查看"
+        if t["status"] == "unknown" and t["evidence"] in ("prompt-only", "prompt-catalog-only"):
+            label = "仅确认发送，已让出工作灯"
         print(
             " ",
             at(t["changed"]),

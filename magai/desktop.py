@@ -9,6 +9,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import unquote
 
+from .config import DEFAULT
 from .model import LIVE, tag, uid
 
 LOG = logging.getLogger("magai")
@@ -442,6 +443,8 @@ class Merged:
         self.bound = set(saved.get("bound", []))
         self.enabled = {"chatgpt", "work", "codex"}
         self.work_routes = set(self.bound)
+        self.active = {}
+        self.prompt_only_seconds = DEFAULT["prompt_only_seconds"]
         self.restore_bindings = bool(saved and ledger.aliases)
 
     def product(self, sid, meta=None):
@@ -502,7 +505,9 @@ class Merged:
             (
                 t
                 for t in b.current(sid, "merged")
-                if t.state in LIVE or t.evidence in ("route-released", "idle-without-new-result")
+                if t.state in LIVE
+                or t.unconfirmed_prompt
+                or t.evidence in ("route-released", "idle-without-new-result")
             ),
             key=lambda t: t.began,
         )
@@ -547,6 +552,8 @@ class Merged:
             task.requests = list(dict.fromkeys(task.requests + start.requests))
             if task.requests:
                 b.move(task, "waiting", max(start.changed, task.changed), "bound-request")
+            elif task.unconfirmed_prompt:
+                b.move(task, "running", max(start.changed, task.changed), "bound-preparation")
             for tmp in [start, *extras]:
                 b.tasks.pop(tmp.key)
             b.revision += 1
@@ -661,6 +668,50 @@ class Merged:
             elif t.state != "unknown":
                 self.book.move(t, "unknown", ts, "route-released")
 
+    def current_prompt(self, t):
+        return (self.anchors or {}).get(t.session) == [t.turn, t.trace]
+
+    def check_prompt(self, t, now):
+        """A persisted prompt proves submission, never indefinite execution.
+
+        Only the plain chat path can have nothing else for an entire turn.
+        A newer catalog entry can be an edit or an intermediate update. Neither
+        that entry nor an elapsed display window is an outcome or read receipt.
+        """
+        if t.source != "chatgpt" or t.source not in self.enabled or t.state != "running":
+            return
+        f = t.facts
+        if (
+            not f.get("anchored")
+            or t.evidence not in ("prompt-id", "request-resolved", "prompt-card")
+            or t.card_count
+            or t.requests
+            or t.session in self.work_routes
+            or t.session in self.bound
+            or self.active.get(t.session, -1) >= t.began
+            or any(f.get(k) for k in ("streaming", "prepared", "bound", "released", "snapshot"))
+        ):
+            return
+        # Allow asynchronous delivery of Work route bindings and refreshes.
+        age = now - max(t.changed, f.get("refresh_at") or t.changed)
+        if age < 15:
+            return
+        # A first catalog appearance can simply be a new conversation.
+        # Compare two revisions of an existing conversation for the shorter path.
+        meta = self.catalog.get(t.session, {})
+        revision = meta.get("revision")
+        prior = f.get("prior")
+        if (
+            isinstance(revision, (int, float))
+            and isinstance(prior, (int, float))
+            and revision > max(t.changed, prior)
+            and not meta.get("async_hint")
+            and self.current_prompt(t)
+        ):
+            self.book.move(t, "unknown", now, "prompt-catalog-only")
+        elif age >= self.prompt_only_seconds:
+            self.book.move(t, "unknown", now, "prompt-only")
+
     def coalescing(self, now):
         # Hold the previous orange display briefly if the release was the last
         # line of one filesystem notification. A same-ID refresh can arrive
@@ -690,6 +741,9 @@ class Merged:
                 task = self.task(sid)
                 if task:
                     task.facts["bound"] = True
+                    if task.unconfirmed_prompt and e.ts >= task.began and self.current_prompt(task):
+                        task.source = "work"
+                        b.move(task, "running", e.ts, "bound-preparation")
             return
         if e.kind == "prepare":
             self.work_routes.add(sid)
@@ -727,6 +781,20 @@ class Merged:
             return
         if not sid:
             return
+        if e.kind in ("card", "card-ref", "approval", "question"):
+            # No notification can reopen a finished turn. A submission that
+            # lost its display may still receive its first actual user request.
+            candidate = self.task(sid)
+            if (
+                candidate
+                and candidate.unconfirmed_prompt
+                and candidate.source in self.enabled
+                and self.current_prompt(candidate)
+                and e.ts >= candidate.began
+                and (not e.turn or e.turn == candidate.turn)
+                and not any(q.state in LIVE for q in b.current(sid))
+            ):
+                b.move(candidate, "running", e.ts, "prompt-card")
         if e.kind in ("card", "card-ref"):
             # Local turns have their own exact SQL projection, even if no
             # notification was shown. Never double-count their OS banners.
@@ -784,6 +852,8 @@ class Merged:
             if t and t.facts.get("anchored") and not t.facts.get("prepared") and t.began >= e.ts:
                 t.source = "work"
                 t.facts["prepared"] = True
+                if t.unconfirmed_prompt and self.current_prompt(t):
+                    b.move(t, "running", e.ts, "bound-preparation")
                 return
             if t:
                 b.move(t, "superseded", e.ts, "next-preparation")
@@ -911,3 +981,4 @@ class Merged:
         for t in list(self.book.tasks.values()):
             if t.via == "merged" and t.state not in ("completed", "result", "failed"):
                 self.confirm(t, now)
+                self.check_prompt(t, now)

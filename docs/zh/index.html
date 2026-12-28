@@ -58,7 +58,7 @@
       <main id="main">
         <section class="hero">
           <div class="intro">
-            <p class="kicker">macOS 工具 &nbsp;·&nbsp; v2.6.5</p>
+            <p class="kicker">macOS 工具 &nbsp;·&nbsp; v2.6.6</p>
             <h1>一盏灯，<span>五种状态。</span></h1>
             <p class="lede">
               用 MagSafe 3 充电头查看 ChatGPT、Work 和 Codex
@@ -499,6 +499,14 @@ python3 -B -m unittest discover -s tests</code></pre>
             </p>
           </div>
           <div class="questions">
+            <details>
+              <summary>回答结束了，为什么橙灯还在慢闪？</summary>
+              <p>
+                用 <code>./magsafe-ai status</code> 查看是否还有其他任务。普通聊天有时只留下发送标识。
+                这时工作灯默认显示 120 秒。如果同一会话更新了记录，仍没有运行信号，最早在提交
+                15 秒后让出工作灯。这一轮保留为未确认。缺少进度信号的长回答可能提前停止慢闪。
+              </p>
+            </details>
             <details>
               <summary>怎样识别合并聊天里的提问卡？</summary>
               <p>

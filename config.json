@@ -5,6 +5,7 @@
   "sources": {"chatgpt": true, "work": true, "codex": true},
   "card_accessibility": false,
   "card_poll_seconds": 1.25,
+  "prompt_only_seconds": 120,
   "merged_result": "notify",
   "view_policy": "focused",
   "priority": ["waiting", "failed", "running", "completed"],

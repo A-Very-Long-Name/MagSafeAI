@@ -53,6 +53,16 @@ class Task:
         return self.state in UNREAD and not self.seen
 
     @property
+    def unconfirmed_prompt(self):
+        """A submission with no execution proof is still eligible for later events."""
+        return (
+            self.via == "merged"
+            and self.state == "unknown"
+            and self.evidence in ("prompt-only", "prompt-catalog-only")
+            and bool(self.facts.get("anchored"))
+        )
+
+    @property
     def key(self):
         return self.via + ":" + self.session + ":" + self.turn
 
@@ -275,6 +285,10 @@ class Ledger:
         else:
             t.facts.pop("cards", None)
             t.facts.pop("card_refs", None)
+            if t.via == "merged" and t.source == "chatgpt" and t.state == "running":
+                # A real panel may have stayed open for much longer than
+                # the initial submission display. Give the reply its own window.
+                t.changed = max(t.changed, time.time())
         self.revision += 1
         self.logger.info(
             "cards session=%s turn=%s pending=%d", tag(t.session), tag(t.turn), len(pending)
@@ -322,6 +336,9 @@ class Ledger:
         for t in self.tasks.values():
             if t.via in via and t.state in LIVE:
                 self.move(t, "unknown", stamp, why)
+            elif t.via in via and t.unconfirmed_prompt:
+                t.evidence = why
+                self.note(t)
 
     def seen(self, sid, stamp=None, evidence="active-window", turn=None):
         sid = self.canonical(sid)
